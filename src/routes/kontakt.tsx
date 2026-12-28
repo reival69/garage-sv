@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Info, ArrowLeft } from "lucide-react";
+import { CheckCircle2, ArrowLeft } from "lucide-react";
 import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { Reveal } from "@/components/marketing/Reveal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { sendDemoRequest } from "@/lib/api/contact.functions";
 
 export const Route = createFileRoute("/kontakt")({
   head: () => ({
@@ -29,16 +30,38 @@ export const Route = createFileRoute("/kontakt")({
 
 function ContactPage() {
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", workshop: "", message: "" });
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    workshop: "",
+    message: "",
+    extra: "",
+  });
 
   const update =
     (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: el formulario todavía no envía nada; conectarlo y cambiar los textos.
-    setSent(true);
+    if (sending) return;
+    if (!form.name.trim() || !form.message.trim()) {
+      setError("Fyll i ditt namn och ett meddelande.");
+      return;
+    }
+    setSending(true);
+    setError("");
+    try {
+      const result = await sendDemoRequest({ data: form });
+      if (result.ok) setSent(true);
+      else setError(result.error);
+    } catch {
+      setError("Det gick inte att skicka förfrågan. Kontrollera uppgifterna och försök igen.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -46,13 +69,12 @@ function ContactPage() {
       <section className="mx-auto max-w-2xl px-6 py-16">
         {sent ? (
           <Reveal className="rounded-2xl border border-border bg-card p-10 text-center">
-            <Info className="mx-auto h-12 w-12 text-muted-foreground" strokeWidth={1.5} />
+            <CheckCircle2 className="mx-auto h-12 w-12 text-success" strokeWidth={1.5} />
             <h1 className="mt-5 text-2xl font-bold tracking-tight text-foreground">
-              Din förfrågan har inte skickats
+              Tack, din förfrågan är skickad!
             </h1>
             <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-              Formuläret är inte i drift ännu, så meddelandet har inte nått oss. Försök gärna igen
-              senare.
+              Vi har tagit emot ditt meddelande och svarar till {form.email}.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild>
@@ -60,8 +82,14 @@ function ContactPage() {
                   <ArrowLeft strokeWidth={1.5} /> Till startsidan
                 </Link>
               </Button>
-              <Button variant="outline" onClick={() => setSent(false)}>
-                Tillbaka till formuläret
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setForm((f) => ({ ...f, message: "" }));
+                  setSent(false);
+                }}
+              >
+                Skicka en ny förfrågan
               </Button>
             </div>
           </Reveal>
@@ -88,6 +116,7 @@ function ContactPage() {
                   <Label htmlFor="name">Namn</Label>
                   <Input
                     id="name"
+                    maxLength={120}
                     required
                     value={form.name}
                     onChange={update("name")}
@@ -98,6 +127,7 @@ function ContactPage() {
                   <Label htmlFor="email">E-post</Label>
                   <Input
                     id="email"
+                    maxLength={200}
                     type="email"
                     required
                     value={form.email}
@@ -109,6 +139,7 @@ function ContactPage() {
                   <Label htmlFor="workshop">Verkstad</Label>
                   <Input
                     id="workshop"
+                    maxLength={120}
                     value={form.workshop}
                     onChange={update("workshop")}
                     placeholder="Verkstadens namn"
@@ -118,6 +149,7 @@ function ContactPage() {
                   <Label htmlFor="message">Meddelande</Label>
                   <Textarea
                     id="message"
+                    maxLength={3000}
                     required
                     rows={4}
                     value={form.message}
@@ -125,11 +157,31 @@ function ContactPage() {
                     placeholder="Vad skulle du vilja förbättra i din verkstad?"
                   />
                 </div>
-                <Button type="submit" size="lg" className="w-full">
-                  Skicka förfrågan
+                {/* Hidden from people; only spam bots fill it in */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="extra">Extra</label>
+                  <input
+                    id="extra"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.extra}
+                    onChange={update("extra")}
+                  />
+                </div>
+                {error && (
+                  <p role="alert" className="text-sm text-[var(--destructive)]">
+                    {error}
+                  </p>
+                )}
+                <Button type="submit" size="lg" className="w-full" disabled={sending}>
+                  {sending ? "Skickar…" : "Skicka förfrågan"}
                 </Button>
                 <p className="text-center text-xs text-muted-foreground">
-                  Formuläret är inte i drift ännu: uppgifterna skickas inte.
+                  Vi använder uppgifterna för att besvara din förfrågan. Läs vår{" "}
+                  <Link to="/integritet" className="underline underline-offset-2">
+                    integritetspolicy
+                  </Link>
+                  .
                 </p>
               </form>
             </Reveal>

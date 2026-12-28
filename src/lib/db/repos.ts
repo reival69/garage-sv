@@ -6,6 +6,7 @@ import type {
   Agent,
   Appointment,
   Customer,
+  DemoRequest,
   Invoice,
   LibraryDocument,
   MaintenanceReminder,
@@ -91,6 +92,8 @@ function globalRepo<T extends Identifiable>(collection: string) {
 export const plansRepo = globalRepo<Plan>("plans");
 export const tenantsRepo = globalRepo<Tenant>("tenants");
 export const usersRepo = globalRepo<User>("users");
+/** Superadmin only: the server never sends these to anyone else. */
+export const demoRequestsRepo = globalRepo<DemoRequest>("demo_requests");
 
 /** Find a tenant by its public slug (used by the public booking page /t/:slug). */
 export function findTenantBySlug(slug: string): Tenant | undefined {

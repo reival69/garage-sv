@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import { LayoutDashboard, Building2, CreditCard } from "lucide-react";
+import { LayoutDashboard, Building2, CreditCard, Inbox } from "lucide-react";
 import { AccountMenu } from "@/components/AccountMenu";
 import { Logo } from "@/components/Logo";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { demoRequestsRepo } from "@/lib/db";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin")({
@@ -14,6 +15,7 @@ const NAV = [
   { to: "/admin", label: "Översikt", icon: LayoutDashboard, exact: true },
   { to: "/admin/verkstader", label: "Verkstäder", icon: Building2, exact: false },
   { to: "/admin/planer", label: "Planer", icon: CreditCard, exact: false },
+  { to: "/admin/forfragningar", label: "Förfrågningar", icon: Inbox, exact: false },
 ] as const;
 
 function AdminLayout() {
@@ -36,6 +38,8 @@ function AdminLayout() {
     return <div className="flex min-h-screen items-center justify-center bg-background" />;
   }
   if (!user || user.role !== "superadmin") return null;
+
+  const newRequests = demoRequestsRepo.list().filter((r) => r.status === "new").length;
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -62,6 +66,11 @@ function AdminLayout() {
               >
                 <item.icon strokeWidth={1.5} className="h-4 w-4" />
                 {item.label}
+                {item.to === "/admin/forfragningar" && newRequests > 0 && (
+                  <span className="ml-auto rounded-full bg-primary px-1.5 text-[11px] font-semibold text-primary-foreground">
+                    {newRequests}
+                  </span>
+                )}
               </Link>
             );
           })}
@@ -88,6 +97,7 @@ function AdminLayout() {
                 )}
               >
                 {item.label}
+                {item.to === "/admin/forfragningar" && newRequests > 0 && ` (${newRequests})`}
               </Link>
             );
           })}

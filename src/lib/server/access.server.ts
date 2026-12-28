@@ -22,7 +22,7 @@ export const TENANT_COLLECTIONS = new Set([
   "agents",
   "library",
 ]);
-export const GLOBAL_COLLECTIONS = new Set(["plans", "tenants", "users"]);
+export const GLOBAL_COLLECTIONS = new Set(["plans", "tenants", "users", "demo_requests"]);
 
 export type GuestScope =
   | { kind: "order"; code: string }

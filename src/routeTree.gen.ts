@@ -19,6 +19,7 @@ import { Route as PrivacidadRouteImport } from './routes/integritet'
 import { Route as RecursosRouteImport } from './routes/resurser'
 import { Route as TerminosRouteImport } from './routes/villkor'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminForfragningarRouteImport } from './routes/admin.forfragningar'
 import { Route as AdminPlanesRouteImport } from './routes/admin.planer'
 import { Route as AdminTalleresRouteImport } from './routes/admin.verkstader'
 import { Route as AppIndexRouteImport } from './routes/app.index'
@@ -96,13 +97,18 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminForfragningarRoute = AdminForfragningarRouteImport.update({
+  id: '/forfragningar',
+  path: '/forfragningar',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminPlanesRoute = AdminPlanesRouteImport.update({
-  id: '/planes',
+  id: '/planer',
   path: '/planer',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminTalleresRoute = AdminTalleresRouteImport.update({
-  id: '/talleres',
+  id: '/verkstader',
   path: '/verkstader',
   getParentRoute: () => AdminRoute,
 } as any)
@@ -112,62 +118,62 @@ const AppIndexRoute = AppIndexRouteImport.update({
   getParentRoute: () => AppRoute,
 } as any)
 const AppAgentesRoute = AppAgentesRouteImport.update({
-  id: '/agentes',
+  id: '/agenter',
   path: '/agenter',
   getParentRoute: () => AppRoute,
 } as any)
 const AppBibliotecaRoute = AppBibliotecaRouteImport.update({
-  id: '/biblioteca',
+  id: '/bibliotek',
   path: '/bibliotek',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCitasRoute = AppCitasRouteImport.update({
-  id: '/citas',
+  id: '/bokningar',
   path: '/bokningar',
   getParentRoute: () => AppRoute,
 } as any)
 const AppConfiguracionRoute = AppConfiguracionRouteImport.update({
-  id: '/configuracion',
+  id: '/installningar',
   path: '/installningar',
   getParentRoute: () => AppRoute,
 } as any)
 const AppEquipoRoute = AppEquipoRouteImport.update({
-  id: '/equipo',
+  id: '/personal',
   path: '/personal',
   getParentRoute: () => AppRoute,
 } as any)
 const AppMensajesRoute = AppMensajesRouteImport.update({
-  id: '/mensajes',
+  id: '/meddelanden',
   path: '/meddelanden',
   getParentRoute: () => AppRoute,
 } as any)
 const AppPresupuestosRoute = AppPresupuestosRouteImport.update({
-  id: '/presupuestos',
+  id: '/offerter',
   path: '/offerter',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRecordatoriosRoute = AppRecordatoriosRouteImport.update({
-  id: '/recordatorios',
+  id: '/paminnelser',
   path: '/paminnelser',
   getParentRoute: () => AppRoute,
 } as any)
 const AppResenasRoute = AppResenasRouteImport.update({
-  id: '/resenas',
+  id: '/omdomen',
   path: '/omdomen',
   getParentRoute: () => AppRoute,
 } as any)
 const AppServiciosRoute = AppServiciosRouteImport.update({
-  id: '/servicios',
+  id: '/katalog',
   path: '/katalog',
   getParentRoute: () => AppRoute,
 } as any)
 const AppStockRoute = AppStockRouteImport.update({
-  id: '/stock',
+  id: '/lager',
   path: '/lager',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSuscripcionRoute = AppSuscripcionRouteImport.update({
-  id: '/suscripcion',
+  id: '/abonnemang',
   path: '/abonnemang',
   getParentRoute: () => AppRoute,
 } as any)
@@ -187,42 +193,42 @@ const VCodeRoute = VCodeRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppClientesIndexRoute = AppClientesIndexRouteImport.update({
-  id: '/clientes/',
+  id: '/kunder/',
   path: '/kunder/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppClientesIdRoute = AppClientesIdRouteImport.update({
-  id: '/clientes/$id',
+  id: '/kunder/$id',
   path: '/kunder/$id',
   getParentRoute: () => AppRoute,
 } as any)
 const AppFacturacionIndexRoute = AppFacturacionIndexRouteImport.update({
-  id: '/facturacion/',
+  id: '/fakturering/',
   path: '/fakturering/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppFacturacionIdRoute = AppFacturacionIdRouteImport.update({
-  id: '/facturacion/$id',
+  id: '/fakturering/$id',
   path: '/fakturering/$id',
   getParentRoute: () => AppRoute,
 } as any)
 const AppOrdenesIndexRoute = AppOrdenesIndexRouteImport.update({
-  id: '/ordenes/',
+  id: '/arbetsordrar/',
   path: '/arbetsordrar/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppOrdenesIdRoute = AppOrdenesIdRouteImport.update({
-  id: '/ordenes/$id',
+  id: '/arbetsordrar/$id',
   path: '/arbetsordrar/$id',
   getParentRoute: () => AppRoute,
 } as any)
 const AppVehiculosIndexRoute = AppVehiculosIndexRouteImport.update({
-  id: '/vehiculos/',
+  id: '/fordon/',
   path: '/fordon/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppVehiculosIdRoute = AppVehiculosIdRouteImport.update({
-  id: '/vehiculos/$id',
+  id: '/fordon/$id',
   path: '/fordon/$id',
   getParentRoute: () => AppRoute,
 } as any)
@@ -237,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/integritet': typeof PrivacidadRoute
   '/resurser': typeof RecursosRoute
   '/villkor': typeof TerminosRoute
+  '/admin/forfragningar': typeof AdminForfragningarRoute
   '/admin/planer': typeof AdminPlanesRoute
   '/admin/verkstader': typeof AdminTalleresRoute
   '/app/agenter': typeof AppAgentesRoute
@@ -273,6 +280,7 @@ export interface FileRoutesByTo {
   '/integritet': typeof PrivacidadRoute
   '/resurser': typeof RecursosRoute
   '/villkor': typeof TerminosRoute
+  '/admin/forfragningar': typeof AdminForfragningarRoute
   '/admin/planer': typeof AdminPlanesRoute
   '/admin/verkstader': typeof AdminTalleresRoute
   '/app/agenter': typeof AppAgentesRoute
@@ -312,6 +320,7 @@ export interface FileRoutesById {
   '/integritet': typeof PrivacidadRoute
   '/resurser': typeof RecursosRoute
   '/villkor': typeof TerminosRoute
+  '/admin/forfragningar': typeof AdminForfragningarRoute
   '/admin/planer': typeof AdminPlanesRoute
   '/admin/verkstader': typeof AdminTalleresRoute
   '/app/agenter': typeof AppAgentesRoute
@@ -352,6 +361,7 @@ export interface FileRouteTypes {
     | '/integritet'
     | '/resurser'
     | '/villkor'
+    | '/admin/forfragningar'
     | '/admin/planer'
     | '/admin/verkstader'
     | '/app/agenter'
@@ -388,6 +398,7 @@ export interface FileRouteTypes {
     | '/integritet'
     | '/resurser'
     | '/villkor'
+    | '/admin/forfragningar'
     | '/admin/planer'
     | '/admin/verkstader'
     | '/app/agenter'
@@ -426,6 +437,7 @@ export interface FileRouteTypes {
     | '/integritet'
     | '/resurser'
     | '/villkor'
+    | '/admin/forfragningar'
     | '/admin/planer'
     | '/admin/verkstader'
     | '/app/agenter'
@@ -540,6 +552,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/forfragningar': {
+      id: '/admin/forfragningar'
+      path: '/forfragningar'
+      fullPath: '/admin/forfragningar'
+      preLoaderRoute: typeof AdminForfragningarRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/planer': {
@@ -728,12 +747,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminForfragningarRoute: typeof AdminForfragningarRoute
   AdminPlanesRoute: typeof AdminPlanesRoute
   AdminTalleresRoute: typeof AdminTalleresRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminForfragningarRoute: AdminForfragningarRoute,
   AdminPlanesRoute: AdminPlanesRoute,
   AdminTalleresRoute: AdminTalleresRoute,
   AdminIndexRoute: AdminIndexRoute,

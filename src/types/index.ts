@@ -407,3 +407,14 @@ export interface LibraryDocument {
   uploadedAt: string;
   uploadedBy?: string;
 }
+
+/** Request sent from the public contact page (/kontakt). Only the superadmin sees it. */
+export interface DemoRequest {
+  id: string;
+  name: string;
+  email: string;
+  workshop?: string;
+  message: string;
+  status: "new" | "handled";
+  createdAt: string;
+}

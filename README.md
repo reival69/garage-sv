@@ -36,6 +36,12 @@ Todo va separado de la española: carpeta `/opt/garage-sv`, servicio `garage-sv`
 datos `garage_sv`, configuración `/etc/garage-sv.env`, fotos en `/var/lib/garage-sv` y copias diarias
 en `/var/backups/garage-sv`. Los talleres y usuarios de una versión no existen en la otra.
 
+## Solicitudes de demo
+
+El formulario de `/kontakt` guarda cada solicitud en la base de datos. El superadmin las ve en
+`/admin/forfragningar`, donde puede responder por correo, marcarlas como atendidas o borrarlas.
+La app no envía avisos por correo: hay que entrar a mirarlas.
+
 ## Stripe
 
 Se puede usar la misma cuenta de Stripe. Añade un segundo webhook a
