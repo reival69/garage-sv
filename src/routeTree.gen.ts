@@ -36,6 +36,7 @@ import { Route as AppServiciosRouteImport } from './routes/app.katalog'
 import { Route as AppStockRouteImport } from './routes/app.lager'
 import { Route as AppSuscripcionRouteImport } from './routes/app.abonnemang'
 import { Route as CCodeRouteImport } from './routes/c.$code'
+import { Route as AktiveraTokenRouteImport } from './routes/aktivera.$token'
 import { Route as TSlugRouteImport } from './routes/t.$slug'
 import { Route as VCodeRouteImport } from './routes/v.$code'
 import { Route as AppClientesIndexRouteImport } from './routes/app.kunder.index'
@@ -182,6 +183,11 @@ const CCodeRoute = CCodeRouteImport.update({
   path: '/c/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AktiveraTokenRoute = AktiveraTokenRouteImport.update({
+  id: '/aktivera/$token',
+  path: '/aktivera/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TSlugRoute = TSlugRouteImport.update({
   id: '/t/$slug',
   path: '/t/$slug',
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/app/lager': typeof AppStockRoute
   '/app/abonnemang': typeof AppSuscripcionRoute
   '/c/$code': typeof CCodeRoute
+  '/aktivera/$token': typeof AktiveraTokenRoute
   '/t/$slug': typeof TSlugRoute
   '/v/$code': typeof VCodeRoute
   '/admin/': typeof AdminIndexRoute
@@ -296,6 +303,7 @@ export interface FileRoutesByTo {
   '/app/lager': typeof AppStockRoute
   '/app/abonnemang': typeof AppSuscripcionRoute
   '/c/$code': typeof CCodeRoute
+  '/aktivera/$token': typeof AktiveraTokenRoute
   '/t/$slug': typeof TSlugRoute
   '/v/$code': typeof VCodeRoute
   '/admin': typeof AdminIndexRoute
@@ -336,6 +344,7 @@ export interface FileRoutesById {
   '/app/lager': typeof AppStockRoute
   '/app/abonnemang': typeof AppSuscripcionRoute
   '/c/$code': typeof CCodeRoute
+  '/aktivera/$token': typeof AktiveraTokenRoute
   '/t/$slug': typeof TSlugRoute
   '/v/$code': typeof VCodeRoute
   '/admin/': typeof AdminIndexRoute
@@ -377,6 +386,7 @@ export interface FileRouteTypes {
     | '/app/lager'
     | '/app/abonnemang'
     | '/c/$code'
+    | '/aktivera/$token'
     | '/t/$slug'
     | '/v/$code'
     | '/admin/'
@@ -414,6 +424,7 @@ export interface FileRouteTypes {
     | '/app/lager'
     | '/app/abonnemang'
     | '/c/$code'
+    | '/aktivera/$token'
     | '/t/$slug'
     | '/v/$code'
     | '/admin'
@@ -453,6 +464,7 @@ export interface FileRouteTypes {
     | '/app/lager'
     | '/app/abonnemang'
     | '/c/$code'
+    | '/aktivera/$token'
     | '/t/$slug'
     | '/v/$code'
     | '/admin/'
@@ -478,6 +490,7 @@ export interface RootRouteChildren {
   RecursosRoute: typeof RecursosRoute
   TerminosRoute: typeof TerminosRoute
   CCodeRoute: typeof CCodeRoute
+  AktiveraTokenRoute: typeof AktiveraTokenRoute
   TSlugRoute: typeof TSlugRoute
   VCodeRoute: typeof VCodeRoute
 }
@@ -673,6 +686,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aktivera/$token': {
+      id: '/aktivera/$token'
+      path: '/aktivera/$token'
+      fullPath: '/aktivera/$token'
+      preLoaderRoute: typeof AktiveraTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/t/$slug': {
       id: '/t/$slug'
       path: '/t/$slug'
@@ -823,6 +843,7 @@ const rootRouteChildren: RootRouteChildren = {
   RecursosRoute: RecursosRoute,
   TerminosRoute: TerminosRoute,
   CCodeRoute: CCodeRoute,
+  AktiveraTokenRoute: AktiveraTokenRoute,
   TSlugRoute: TSlugRoute,
   VCodeRoute: VCodeRoute,
 }

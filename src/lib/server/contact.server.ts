@@ -21,7 +21,7 @@ export async function saveDemoRequest(
   // Bots get a normal answer, so they don't learn how to avoid the check
   if (data.extra) return { ok: true, error: null };
   try {
-    rateLimit(`demo:${ip}`, 5, 60 * 60_000);
+    await rateLimit(`demo:${ip}`, 5, 60 * 60_000);
   } catch (err) {
     return { ok: false, error: (err as Error).message };
   }

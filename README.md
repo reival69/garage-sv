@@ -1,7 +1,7 @@
 # Garage — versión sueca
 
 Copia independiente de Garage traducida al sueco y adaptada a Suecia. Convive con la versión
-española: **talleo.es** (español) y **bilgarage.se** (sueco), en el mismo servidor.
+española: **talleo.es** (español, en el servidor de Clouding) y **bilgarage.se** (sueco, en Vercel).
 
 ## Qué cambia respecto a la española
 
@@ -20,7 +20,26 @@ npm install --legacy-peer-deps
 DATABASE_URL=postgres://usuario:clave@127.0.0.1:5432/garage_sv npm run dev
 ```
 
-## Publicar en bilgarage.se
+## Publicar en Vercel con Supabase
+
+La web se publica en Vercel (proyecto `garage-sv`) con cada cambio en `main`. Los datos están en Supabase
+(proyecto `garage-sv`, Estocolmo): las tablas en PostgreSQL y las fotos, firmas y PDF en el almacén
+privado `garage`.
+
+1. En Supabase → Integrations, instala la integración de Vercel y conecta el proyecto `garage-sv` de
+   Supabase con el proyecto `garage-sv` de Vercel, incluido el entorno Production. Crea las variables
+   `POSTGRES_URL`, `SUPABASE_URL` y `SUPABASE_SECRET_KEY`.
+2. Vuelve a publicar en Vercel para que la web las use.
+3. Opcional: `APP_URL` (dirección para volver desde Stripe), `STRIPE_SECRET_KEY` y
+   `STRIPE_WEBHOOK_SECRET`.
+
+Para dar acceso a alguien sin usar la terminal, se guarda en la tabla `password_links` el SHA-256 de un
+código aleatorio, y la persona elige su contraseña en `/aktivera/<código>`. El enlace sirve una vez.
+
+Los PDF se envían del navegador a Supabase directamente (máximo 50 MB), porque Vercel no acepta
+peticiones de más de 4,5 MB.
+
+## Alternativa: un servidor propio
 
 1. El código está en `reival69/garage-sv`, rama `main`. El servidor publica solo lo que llega ahí.
 2. En el DNS de bilgarage.se crea dos registros `A` con la IP del servidor: uno para `@` y otro para

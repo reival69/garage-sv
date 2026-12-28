@@ -2,13 +2,11 @@
 //
 // The app creates images as base64 "data:" URLs (that is how it kept them in
 // localStorage). When a document is saved, every embedded image is written to
-// disk and replaced by a short URL, so documents stay small and there is no
+// storage (see storage.server.ts) and replaced by a short URL, so documents stay small and there is no
 // 5 MB browser limit. File names are long random tokens: knowing the URL is
 // what grants access, the same way the order access codes work.
 import { randomBytes } from "node:crypto";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import path from "node:path";
-import process from "node:process";
+import { getFile, putFile, removeTenantFolder } from "./storage.server";
 
 export const FILES_PREFIX = "/files/";
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -23,10 +21,6 @@ const CONTENT_TYPES: Record<string, string> = Object.fromEntries(
   Object.entries(TYPES).map(([type, ext]) => [ext, type]),
 );
 
-export function uploadDir() {
-  return process.env.UPLOAD_DIR ?? path.resolve(".data/uploads");
-}
-
 const DATA_URL = /^data:(image\/[a-z0-9.+-]+);base64,([a-z0-9+/=\s]+)$/i;
 
 async function storeDataUrl(tenantId: string, value: string): Promise<string> {
@@ -38,13 +32,11 @@ async function storeDataUrl(tenantId: string, value: string): Promise<string> {
   if (bytes.length > MAX_IMAGE_BYTES) throw new Error("En bild är större än maxgränsen (8 MB).");
   const safeTenant = tenantId.replace(/[^a-zA-Z0-9_-]/g, "_");
   const name = `${randomBytes(18).toString("base64url")}.${ext}`;
-  const dir = path.join(uploadDir(), safeTenant);
-  await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, name), bytes);
+  await putFile(`${safeTenant}/${name}`, bytes, match[1].toLowerCase());
   return `${FILES_PREFIX}${safeTenant}/${name}`;
 }
 
-/** Returns a copy of `value` with every embedded image moved to disk. */
+/** Returns a copy of `value` with every embedded image moved to storage. */
 export async function extractImages<T>(tenantId: string, value: T): Promise<T> {
   if (typeof value === "string") {
     return (value.startsWith("data:image/") ? await storeDataUrl(tenantId, value) : value) as T;
@@ -67,8 +59,9 @@ export async function serveFile(pathname: string): Promise<Response | null> {
   const type = CONTENT_TYPES[match[3]];
   if (!type) return null;
   try {
-    const body = await readFile(path.join(uploadDir(), match[1], match[2]));
-    return new Response(body, {
+    const body = await getFile(`${match[1]}/${match[2]}`);
+    if (!body) return null;
+    return new Response(new Uint8Array(body), {
       headers: {
         "content-type": type,
         "cache-control": "private, max-age=31536000, immutable",
@@ -77,7 +70,8 @@ export async function serveFile(pathname: string): Promise<Response | null> {
         "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
       },
     });
-  } catch {
+  } catch (err) {
+    console.error("Files:", err);
     return null;
   }
 }
@@ -86,5 +80,5 @@ export async function serveFile(pathname: string): Promise<Response | null> {
 export async function deleteTenantFiles(tenantId: string) {
   const safeTenant = tenantId.replace(/[^a-zA-Z0-9_-]/g, "_");
   if (!safeTenant || safeTenant === "." || safeTenant === "..") return;
-  await rm(path.join(uploadDir(), safeTenant), { recursive: true, force: true });
+  await removeTenantFolder(safeTenant);
 }

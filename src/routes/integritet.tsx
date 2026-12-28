@@ -50,11 +50,11 @@ function PrivacyPage() {
           heading: "Var uppgifterna lagras",
           body: (
             <p>
-              Uppgifterna, inklusive foton, underskrifter och uppladdade dokument, sparas på Garages
-              server. Abonnemangsbetalningar hanteras av Stripe, som får verkstadens namn och
-              e-postadress; kortuppgifter lämnas direkt till Stripe och sparas inte av oss.
-              Webbplatsens typsnitt hämtas från Google Fonts, vilket innebär att Google får din
-              IP-adress.
+              Uppgifterna, inklusive foton, underskrifter och uppladdade dokument, sparas hos
+              Supabase i Stockholm. Webbplatsen drivs av Vercel. Abonnemangsbetalningar hanteras av
+              Stripe, som får verkstadens namn och e-postadress; kortuppgifter lämnas direkt till
+              Stripe och sparas inte av oss. Webbplatsens typsnitt hämtas från Google Fonts, vilket
+              innebär att Google får din IP-adress.
             </p>
           ),
         },

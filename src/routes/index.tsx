@@ -185,7 +185,7 @@ const TESTIMONIALS = [
 const FAQ = [
   {
     q: "Behöver jag installera något?",
-    a: "Nej. Garage fungerar i webbläsaren, på verkstadens dator eller i mobilen. Uppgifterna sparas på vår server, så du når dem från alla enheter.",
+    a: "Nej. Garage fungerar i webbläsaren, på verkstadens dator eller i mobilen. Uppgifterna sparas i molnet, så du når dem från alla enheter.",
   },
   {
     q: "Hur ser kunden sin bil?",
@@ -205,7 +205,7 @@ const FAQ = [
   },
   {
     q: "Var sparas mina uppgifter?",
-    a: "På Garages server. Varje verkstad ser bara sina egna uppgifter, och du loggar in med ett personligt konto. Kortbetalningar hanteras av Stripe; vi sparar inga kortnummer.",
+    a: "I en molndatabas i Stockholm. Varje verkstad ser bara sina egna uppgifter, och du loggar in med ett personligt konto. Kortbetalningar hanteras av Stripe; vi sparar inga kortnummer.",
   },
 ];
 

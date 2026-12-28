@@ -47,7 +47,7 @@ export const bootstrap = createServerFn({ method: "POST" })
     const scope = guestScopeFromPath(data.path);
     if (scope) {
       // Codes are short: limit how fast anyone can try them
-      if (scope.kind !== "booking") rateLimit(`code:${clientIp()}`, 60, 10 * 60_000);
+      if (scope.kind !== "booking") await rateLimit(`code:${clientIp()}`, 60, 10 * 60_000);
       const guest = await docsForGuest(scope);
       if (guest) {
         guestFound = true;
@@ -133,8 +133,8 @@ export const login = createServerFn({ method: "POST" })
     const { checkCredentials, clientIp, rateLimit, startSession } =
       await import("@/lib/server/auth.server");
     try {
-      rateLimit(`login:${clientIp()}`, 20, 15 * 60_000);
-      rateLimit(`login:${data.email.toLowerCase()}`, 8, 15 * 60_000);
+      await rateLimit(`login:${clientIp()}`, 20, 15 * 60_000);
+      await rateLimit(`login:${data.email.toLowerCase()}`, 8, 15 * 60_000);
     } catch (err) {
       return { ok: false as const, error: (err as Error).message };
     }
@@ -250,7 +250,7 @@ export const bookOnline = createServerFn({ method: "POST" })
     const { clientIp, rateLimit } = await import("@/lib/server/auth.server");
     const { db, GLOBAL_TENANT } = await import("@/lib/server/db.server");
     try {
-      rateLimit(`booking:${clientIp()}`, 10, 60 * 60_000);
+      await rateLimit(`booking:${clientIp()}`, 10, 60 * 60_000);
     } catch (err) {
       return { ok: false as const, error: (err as Error).message };
     }

@@ -130,7 +130,7 @@ export function LibraryDocFormDialog({
       return;
     }
     if (f.size > MAX_PDF_BYTES) {
-      setError(`PDF-filen är ${formatBytes(f.size)}; max är 60 MB.`);
+      setError(`PDF-filen är ${formatBytes(f.size)}; max är 50 MB.`);
       return;
     }
     setFile(f);
@@ -193,7 +193,7 @@ export function LibraryDocFormDialog({
           <DialogDescription>
             {doc
               ? "Ändra titel, typ eller vilket fordon dokumentet gäller."
-              : "Dokumentet sparas på verkstadens server och du kan söka i det från alla enheter."}
+              : "Dokumentet sparas i verkstadens privata bibliotek och du kan söka i det från alla enheter."}
           </DialogDescription>
         </DialogHeader>
 
@@ -221,7 +221,7 @@ export function LibraryDocFormDialog({
                     <span className="text-xs text-muted-foreground">{formatBytes(file.size)}</span>
                   </span>
                 ) : (
-                  <span className="text-muted-foreground">Välj en PDF (max 60 MB)</span>
+                  <span className="text-muted-foreground">Välj en PDF (max 50 MB)</span>
                 )}
               </button>
             </div>

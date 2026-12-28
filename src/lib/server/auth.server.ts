@@ -156,24 +156,38 @@ export async function endSession(): Promise<void> {
   deleteCookie(COOKIE, { path: "/" });
 }
 
+// ---- Links to choose a password ---------------------------------------------
+
+/** Uses up a one-time link: sets the password and returns its user, or null if it is not valid. */
+export async function usePasswordLink(token: string, password: string): Promise<User | null> {
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    throw new Error(`Lösenordet måste ha minst ${MIN_PASSWORD_LENGTH} tecken.`);
+  }
+  const sql = await db();
+  const rows = await sql<{ user_id: string }[]>`
+    delete from password_links where token_hash = ${tokenHash(token)} and expires_at > now()
+    returning user_id`;
+  if (!rows[0]) return null;
+  const user = await getUserById(rows[0].user_id);
+  if (!user || user.active === false) return null;
+  await setUserPassword(user.id, password);
+  return user;
+}
+
 // ---- Brute-force protection ------------------------------------------------
 
-const attempts = new Map<string, { count: number; resetAt: number }>();
-
-/** Allows `limit` attempts per key every `windowMs`; throws when exceeded. */
-export function rateLimit(key: string, limit: number, windowMs: number) {
-  const now = Date.now();
-  const entry = attempts.get(key);
-  if (!entry || entry.resetAt < now) {
-    attempts.set(key, { count: 1, resetAt: now + windowMs });
-    if (attempts.size > 10_000) {
-      for (const [k, v] of attempts) if (v.resetAt < now) attempts.delete(k);
-    }
-    return;
-  }
-  entry.count++;
-  if (entry.count > limit)
-    throw new Error("För många försök. Vänta några minuter och försök igen.");
+/** Throws once `key` has been used more than `limit` times within the window. */
+export async function rateLimit(key: string, limit: number, windowMs: number): Promise<void> {
+  const sql = await db();
+  const [row] = await sql<{ count: number }[]>`
+    insert into rate_limits (key, count, reset_at)
+    values (${key}, 1, now() + ${windowMs}::float8 * interval '1 millisecond')
+    on conflict (key) do update set
+      count = case when rate_limits.reset_at < now() then 1 else rate_limits.count + 1 end,
+      reset_at = case when rate_limits.reset_at < now() then excluded.reset_at else rate_limits.reset_at end
+    returning count`;
+  if (row.count === 1) await sql`delete from rate_limits where reset_at < now() - interval '1 day'`;
+  if (row.count > limit) throw new Error("För många försök. Vänta några minuter och försök igen.");
 }
 
 export function clientIp(): string {

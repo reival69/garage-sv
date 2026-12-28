@@ -1,6 +1,6 @@
 // Garage — subscriptions with Stripe (server only).
 //
-// Uses Stripe's REST API directly (no SDK). Needs, in /etc/garage-sv.env:
+// Uses Stripe's REST API directly (no SDK). Needs these environment variables:
 //   STRIPE_SECRET_KEY      sk_live_… (or sk_test_… to try it out)
 //   STRIPE_WEBHOOK_SECRET  whsec_… (from the webhook pointing to /api/stripe/webhook)
 //   APP_URL                https://bilgarage.se
@@ -20,7 +20,12 @@ export function stripeConfigured() {
 }
 
 export function appUrl() {
-  return (process.env.APP_URL || "https://bilgarage.se").replace(/\/+$/, "");
+  // On Vercel, the main domain of the project unless APP_URL says otherwise
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return (process.env.APP_URL || (vercel ? `https://${vercel}` : "https://bilgarage.se")).replace(
+    /\/+$/,
+    "",
+  );
 }
 
 /** Encodes nested params the way Stripe expects: a[b][0][c]=value. */

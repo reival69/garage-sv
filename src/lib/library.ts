@@ -14,7 +14,7 @@ import { fold, type PageHit, type SnippetSegment } from "@/lib/library-search";
 
 export type { SnippetSegment };
 
-export const MAX_PDF_BYTES = 60 * 1024 * 1024; // 60 MB per file (same limit on the server)
+export const MAX_PDF_BYTES = 50 * 1024 * 1024; // 50 MB per file (same limit on the server)
 
 export const LIBRARY_CATEGORY_LABELS: Record<LibraryCategory, string> = {
   manual_taller: "Verkstadshandbok",
@@ -87,27 +87,27 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return (await res.json()) as T;
 }
 
-/** Upload with progress (fetch has no upload progress events). */
-function uploadForm(form: FormData, onProgress?: (fraction: number) => void): Promise<void> {
+/** Sends one file with progress (fetch has no upload progress events). */
+function sendFile(url: string, body: Blob, onProgress?: (fraction: number) => void): Promise<void> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/library/upload");
-    xhr.withCredentials = true;
+    xhr.open("PUT", url);
+    xhr.setRequestHeader("content-type", body.type);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onProgress?.(e.loaded / e.total);
     };
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) return resolve();
-      let msg = `Fel ${xhr.status}`;
-      try {
-        msg = (JSON.parse(xhr.responseText) as { error?: string }).error ?? msg;
-      } catch {
-        if (xhr.status === 413) msg = "PDF-filen är för stor för servern.";
-      }
-      reject(new Error(msg));
+      reject(
+        new Error(
+          xhr.status === 413
+            ? "PDF-filen är för stor för servern."
+            : `Det gick inte att ladda upp filen (fel ${xhr.status}).`,
+        ),
+      );
     };
     xhr.onerror = () => reject(new Error("Det finns ingen anslutning till servern."));
-    xhr.send(form);
+    xhr.send(body);
   });
 }
 
@@ -141,18 +141,23 @@ export async function addLibraryDocument(
     throw new Error("Endast PDF-filer kan laddas upp.");
   }
   if (file.size > MAX_PDF_BYTES) {
-    throw new Error("PDF-filen är större än maxgränsen 60 MB.");
+    throw new Error("PDF-filen är större än maxgränsen 50 MB.");
   }
   const pages = await extractPdfPages(file, (done, total) =>
     onProgress?.({ stage: "read", done, total }),
   );
   const id = uid("lib");
-  const form = new FormData();
-  form.append("id", id);
-  form.append("file", file, file.name);
-  form.append("pages", JSON.stringify(pages));
-  // Upload first: the document only appears once its file is on the server.
-  await uploadForm(form, (fraction) => onProgress?.({ stage: "upload", fraction }));
+  // The files go straight to storage: the document only appears once they are there
+  // and the server has checked them.
+  const urls = await postJson<{ pdf: string; pages: string }>("/api/library/upload-url", {
+    id,
+    size: file.size,
+  });
+  await sendFile(urls.pages, new Blob([JSON.stringify(pages)], { type: "application/json" }));
+  await sendFile(urls.pdf, new Blob([file], { type: "application/pdf" }), (fraction) =>
+    onProgress?.({ stage: "upload", fraction }),
+  );
+  await postJson("/api/library/confirm", { id });
   return libraryRepo.create(tenantId, {
     id,
     tenantId,
