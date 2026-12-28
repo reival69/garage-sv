@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { CheckCircle2, ArrowLeft } from "lucide-react";
+import { Info, ArrowLeft } from "lucide-react";
 import { MarketingLayout } from "@/components/marketing/MarketingLayout";
 import { Reveal } from "@/components/marketing/Reveal";
 import { Button } from "@/components/ui/button";
@@ -37,7 +37,7 @@ function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Envío simulado: nada sale del navegador.
+    // TODO: el formulario todavía no envía nada; conectarlo y cambiar los textos.
     setSent(true);
   };
 
@@ -46,13 +46,13 @@ function ContactPage() {
       <section className="mx-auto max-w-2xl px-6 py-16">
         {sent ? (
           <Reveal className="rounded-2xl border border-border bg-card p-10 text-center">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-success" strokeWidth={1.5} />
+            <Info className="mx-auto h-12 w-12 text-muted-foreground" strokeWidth={1.5} />
             <h1 className="mt-5 text-2xl font-bold tracking-tight text-foreground">
-              Tack, {form.name || "din förfrågan är mottagen"}!
+              Din förfrågan har inte skickats
             </h1>
             <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-              Vi har tagit emot din demoförfrågan (simulerat utskick, inget lämnar webbläsaren). Vi
-              skulle kontakta dig inom kort på {form.email || "din e-postadress"}.
+              Formuläret är inte i drift ännu, så meddelandet har inte nått oss. Försök gärna igen
+              senare.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild>
@@ -61,7 +61,7 @@ function ContactPage() {
                 </Link>
               </Button>
               <Button variant="outline" onClick={() => setSent(false)}>
-                Skicka en ny förfrågan
+                Tillbaka till formuläret
               </Button>
             </div>
           </Reveal>
@@ -129,7 +129,7 @@ function ContactPage() {
                   Skicka förfrågan
                 </Button>
                 <p className="text-center text-xs text-muted-foreground">
-                  Simulerat utskick. Allt är lokalt: inget lämnar din webbläsare.
+                  Formuläret är inte i drift ännu: uppgifterna skickas inte.
                 </p>
               </form>
             </Reveal>

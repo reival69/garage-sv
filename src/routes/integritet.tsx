@@ -23,7 +23,7 @@ function PrivacyPage() {
   return (
     <LegalPage
       title="Integritetspolicy"
-      updated="31 maj 2026"
+      updated="28 december 2026"
       intro="Vi värnar om din integritet. Det här dokumentet förklarar i allmänna drag vilka uppgifter som behandlas när du använder Garage och i vilket syfte."
       sections={[
         {
@@ -40,8 +40,21 @@ function PrivacyPage() {
           body: (
             <p>
               Identitets- och kontaktuppgifter (namn, e-post, verkstad), uppgifter om hur tjänsten
-              används och, i förekommande fall, den information om fordon och arbetsordrar som krävs
-              för att tillhandahålla tjänsten.
+              används och, i förekommande fall, den information om verkstadens kunder, fordon och
+              arbetsordrar som krävs för att tillhandahålla tjänsten, inklusive foton och
+              underskrifter.
+            </p>
+          ),
+        },
+        {
+          heading: "Var uppgifterna lagras",
+          body: (
+            <p>
+              Uppgifterna, inklusive foton, underskrifter och uppladdade dokument, sparas på Garages
+              server. Abonnemangsbetalningar hanteras av Stripe, som får verkstadens namn och
+              e-postadress; kortuppgifter lämnas direkt till Stripe och sparas inte av oss.
+              Webbplatsens typsnitt hämtas från Google Fonts, vilket innebär att Google får din
+              IP-adress.
             </p>
           ),
         },

@@ -23,7 +23,7 @@ function CookiesPage() {
   return (
     <LegalPage
       title="Cookiepolicy"
-      updated="31 maj 2026"
+      updated="28 december 2026"
       intro="Den här policyn förklarar i allmänna drag vad cookies är och hur de används i Garage."
       sections={[
         {
@@ -39,17 +39,17 @@ function CookiesPage() {
           heading: "Cookies vi använder",
           body: (
             <p>
-              Tekniska cookies som är nödvändiga för att tjänsten ska fungera och, i förekommande
-              fall, analyscookies för att förstå hur webbplatsen används i stort.
+              Vi använder en nödvändig cookie, garage_session, som håller dig inloggad i upp till 30
+              dagar. Den tas bort när du loggar ut. Vi använder inga analys- eller reklamcookies.
             </p>
           ),
         },
         {
-          heading: "Lokal lagring",
+          heading: "Betalning hos Stripe",
           body: (
             <p>
-              Den här demon av Garage sparar uppgifter i webbläsarens lokala lagring för att
-              simulera programmet. Informationen lämnar inte din enhet.
+              När en verkstad betalar sitt abonnemang öppnas Stripes egen sida. Där gäller Stripes
+              cookies och policy.
             </p>
           ),
         },
@@ -57,8 +57,8 @@ function CookiesPage() {
           heading: "Hantera cookies",
           body: (
             <p>
-              Du kan ställa in webbläsaren så att den blockerar eller raderar cookies. Tänk på att
-              vissa funktioner då kanske inte fungerar.
+              Du kan ställa in webbläsaren så att den blockerar eller raderar cookies. Om du
+              blockerar den nödvändiga cookien går det inte att logga in.
             </p>
           ),
         },

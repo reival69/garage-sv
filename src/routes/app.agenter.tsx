@@ -405,19 +405,18 @@ function MetaConnectionCard() {
                 Anslutning till Meta WhatsApp
               </h2>
               <span className="rounded-md border border-border-subtle px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
-                Simulerad
+                Kommer senare
               </span>
             </div>
             <p className="mt-0.5 text-sm text-muted-foreground">
               Status: <span className="font-medium text-foreground">Inte ansluten</span>
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              I den här demon är WhatsApp-integrationen bara en illustration, utan riktig
-              anslutning.
+              WhatsApp-integrationen är inte tillgänglig ännu.
             </p>
           </div>
         </div>
-        <Button variant="outline" onClick={() => toast.info("Tillgängligt i skarp drift")}>
+        <Button variant="outline" onClick={() => toast.info("Inte tillgängligt ännu")}>
           Anslut till Meta
         </Button>
       </div>

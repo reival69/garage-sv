@@ -188,7 +188,7 @@ function MarketingFooter() {
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row">
           <span>© {new Date().getFullYear()} Garage. Alla rättigheter förbehållna.</span>
-          <span>Skapat för verkstäder. Lokal och simulerad demo.</span>
+          <span>Skapat för verkstäder.</span>
           <a
             href="https://talleo.es"
             hrefLang="es"

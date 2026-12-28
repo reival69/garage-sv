@@ -40,8 +40,7 @@ export function LegalPage({ title, intro, updated, sections }: LegalPageProps) {
 
         <p className="mt-12 rounded-xl border border-border bg-background-subtle p-4 text-xs text-muted-foreground">
           Den här texten är en allmän exempelmall. Den utgör inte juridisk rådgivning och saknar
-          rättslig verkan. Garage är en lokal och simulerad demo; inga uppgifter lämnar din
-          webbläsare.
+          rättslig verkan.
         </p>
       </article>
     </MarketingLayout>

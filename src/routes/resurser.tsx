@@ -65,8 +65,8 @@ function ResourcesPage() {
             Lär dig få ut mer av Garage
           </h1>
           <p className="mt-4 text-muted-foreground">
-            Hjälp, dokumentation, nyheter och kontakt på ett och samma ställe. Det här är en demo:
-            avsnitten länkar tills vidare till kontaktsidan.
+            Hjälp, dokumentation, nyheter och kontakt på ett och samma ställe. Avsnitten är under
+            uppbyggnad och länkar tills vidare till kontaktsidan.
           </p>
         </Reveal>
 

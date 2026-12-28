@@ -241,7 +241,8 @@ export function AgentFormDialog({
           <DialogTitle>{agent ? "Redigera agent" : "Ny agent"}</DialogTitle>
           <DialogDescription>
             Bestäm hur agenten sköter inkorgen. Den svarar utifrån regler, smarta svar och
-            kontextdokument. Allt är simulerat.
+            kontextdokument. Än så länge svarar den bara på testmeddelanden, inte på riktiga
+            kundmeddelanden.
           </DialogDescription>
         </DialogHeader>
 
@@ -308,7 +309,7 @@ export function AgentFormDialog({
               id="a-instructions"
               value={form.instructions}
               onChange={(e) => set("instructions", e.target.value)}
-              placeholder="I skarp drift skulle den här texten styra AI-agentens beteende."
+              placeholder="Sparas som anteckning. Texten påverkar inte svaren ännu."
               className="min-h-[72px]"
               maxLength={500}
             />
@@ -445,8 +446,8 @@ export function AgentFormDialog({
               <div>
                 <p className="text-sm font-medium text-foreground">Kontextdokument</p>
                 <p className="text-xs text-muted-foreground">
-                  .txt- och .md-filer genomsöks med nyckelord. För andra filtyper sparas bara namnet
-                  (i skarp drift behandlas de i sin helhet).
+                  .txt- och .md-filer genomsöks med nyckelord. För andra filtyper sparas bara
+                  namnet.
                 </p>
               </div>
               <Button
