@@ -1,7 +1,7 @@
 # Garage — versión sueca
 
 Copia independiente de Garage traducida al sueco y adaptada a Suecia. Convive con la versión
-española: **talleo.es** (español) y **sv.talleo.es** (sueco), en el mismo servidor.
+española: **talleo.es** (español) y **bilgarage.se** (sueco), en el mismo servidor.
 
 ## Qué cambia respecto a la española
 
@@ -20,10 +20,11 @@ npm install --legacy-peer-deps
 DATABASE_URL=postgres://usuario:clave@127.0.0.1:5432/garage_sv npm run dev
 ```
 
-## Publicar en sv.talleo.es
+## Publicar en bilgarage.se
 
-1. Crea en GitHub el repositorio `reival69/garage-sv` y sube esta carpeta a la rama `main`.
-2. En el DNS de talleo.es añade un registro `A` con nombre `sv` y la IP del servidor.
+1. El código está en `reival69/garage-sv`, rama `main`. El servidor publica solo lo que llega ahí.
+2. En el DNS de bilgarage.se crea dos registros `A` con la IP del servidor: uno para `@` y otro para
+   `www`. No hace falta conectar el dominio a ningún proyecto de Vercel.
 3. En el servidor, como root:
 
    ```bash
@@ -45,7 +46,7 @@ La app no envía avisos por correo: hay que entrar a mirarlas.
 ## Stripe
 
 Se puede usar la misma cuenta de Stripe. Añade un segundo webhook a
-`https://sv.talleo.es/api/stripe/webhook` con los eventos `checkout.session.completed`,
+`https://bilgarage.se/api/stripe/webhook` con los eventos `checkout.session.completed`,
 `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`,
 `invoice.paid` e `invoice.payment_failed`. Después, en el servidor:
 `sudo bash /opt/garage-sv/deploy/set-stripe-keys.sh`.

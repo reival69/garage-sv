@@ -3,7 +3,7 @@
 // Uses Stripe's REST API directly (no SDK). Needs, in /etc/garage-sv.env:
 //   STRIPE_SECRET_KEY      sk_live_… (or sk_test_… to try it out)
 //   STRIPE_WEBHOOK_SECRET  whsec_… (from the webhook pointing to /api/stripe/webhook)
-//   APP_URL                https://sv.talleo.es
+//   APP_URL                https://bilgarage.se
 //
 // Plan prices come from the plans in the database (moms included), so changing a
 // plan's price in the superadmin panel applies to new subscriptions.
@@ -20,7 +20,7 @@ export function stripeConfigured() {
 }
 
 export function appUrl() {
-  return (process.env.APP_URL || "https://sv.talleo.es").replace(/\/+$/, "");
+  return (process.env.APP_URL || "https://bilgarage.se").replace(/\/+$/, "");
 }
 
 /** Encodes nested params the way Stripe expects: a[b][0][c]=value. */

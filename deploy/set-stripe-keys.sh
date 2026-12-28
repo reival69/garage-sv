@@ -27,7 +27,7 @@ set_var() {
 }
 set_var STRIPE_SECRET_KEY "$SK"
 set_var STRIPE_WEBHOOK_SECRET "$WH"
-grep -q '^APP_URL=' "$ENV_FILE" || set_var APP_URL "https://sv.talleo.es"
+grep -q '^APP_URL=' "$ENV_FILE" || set_var APP_URL "https://bilgarage.se"
 chmod 600 "$ENV_FILE"
 
 systemctl restart garage-sv

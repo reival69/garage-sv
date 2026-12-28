@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala la versión SUECA de Garage en sv.talleo.es, en el mismo servidor que la española (talleo.es).
+# Instala la versión SUECA de Garage en bilgarage.se, en el mismo servidor que la española (talleo.es).
 # Usa su propia carpeta, base de datos, servicio, puerto y copias: no toca nada de la española.
 #
 # Uso, como root en el servidor:
@@ -8,7 +8,7 @@
 # Se puede volver a ejecutar sin problema: actualiza lo que ya existe.
 set -euo pipefail
 
-DOMAIN="${DOMAIN:-sv.talleo.es}"
+DOMAIN="${DOMAIN:-bilgarage.se}"
 REPO="https://github.com/reival69/garage-sv.git"
 APP_DIR="/opt/garage-sv"
 PORT=3001
@@ -122,6 +122,17 @@ server {
         proxy_set_header Connection "upgrade";
     }
 }
+
+# www lleva siempre al dominio principal: así la sesión y la vuelta de Stripe usan una sola dirección
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.$DOMAIN;
+
+    location / {
+        return 301 \$scheme://$DOMAIN\$request_uri;
+    }
+}
 NGINX
 fi
 ln -sf "$SITE" /etc/nginx/sites-enabled/garage-sv
@@ -156,18 +167,25 @@ curl -fsS -o /dev/null "http://127.0.0.1:$PORT/" && echo "La app responde en el 
 
 echo "==> HTTPS"
 SERVER_IP="$(curl -4 -fsS https://ifconfig.me || true)"
-DOMAIN_IPS="$( dig +short A "$DOMAIN" | grep -E '^[0-9.]+$' | sort -u || true)"
+DOMAIN_IPS="$(dig +short A "$DOMAIN" | grep -E '^[0-9.]+$' | sort -u || true)"
+WWW_IPS="$(dig +short A "www.$DOMAIN" | grep -E '^[0-9.]+$' | sort -u || true)"
 if [ -n "$SERVER_IP" ] && [ "$DOMAIN_IPS" = "$SERVER_IP" ]; then
-  if [ -n "${EMAIL:-}" ]; then
-    certbot --nginx -n --agree-tos -m "$EMAIL" --redirect -d "$DOMAIN"
+  CERT=(-d "$DOMAIN")
+  if [ "$WWW_IPS" = "$SERVER_IP" ]; then
+    CERT+=(-d "www.$DOMAIN")
   else
-    certbot --nginx -n --agree-tos --register-unsafely-without-email --redirect -d "$DOMAIN"
+    echo "Aviso: www.$DOMAIN no apunta a este servidor; el certificado se crea sin www."
+  fi
+  if [ -n "${EMAIL:-}" ]; then
+    certbot --nginx -n --agree-tos -m "$EMAIL" --redirect --expand "${CERT[@]}"
+  else
+    certbot --nginx -n --agree-tos --register-unsafely-without-email --redirect --expand "${CERT[@]}"
   fi
   echo "Listo: https://$DOMAIN"
 else
   echo "El dominio todavía no apunta solo a este servidor ($SERVER_IP)."
   echo "Ahora apunta a: ${DOMAIN_IPS:-(nada)}"
-  echo "En el DNS de talleo.es añade: A sv -> $SERVER_IP"
+  echo "En el DNS de $DOMAIN pon: A @ -> $SERVER_IP y A www -> $SERVER_IP (borra otros A y AAAA)."
   echo "Cuando cambie, vuelve a ejecutar este script para activar HTTPS."
 fi
 
